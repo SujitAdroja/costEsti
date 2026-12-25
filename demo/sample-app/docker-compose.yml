@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: example
+    ports: ["5432:5432"]
+  cache:
+    image: redis:7
+    ports: ["6379:6379"]
+  api:
+    build: ./api
+    depends_on: [db, cache]
+    environment:
+      DATABASE_URL: postgres://postgres:example@db:5432/shopnest
+      REDIS_URL: redis://cache:6379
+    ports: ["4000:4000"]
